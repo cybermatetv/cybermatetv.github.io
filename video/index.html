@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Set up your own video maker</title>
-<meta name="description" content="Set it up with one prompt. After that, type /new-video and say what the video is about.">
+<meta name="description" content="Set it up with one prompt in Claude Code or Codex. After that, ask for a new video and say what it's about.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
 <style>
@@ -44,8 +44,8 @@ ol{margin:0 0 16px;padding-left:22px}
 <section class="band"><div class="in hero">
 <div>
 <h1>Your own video maker, set up once</h1>
-<p>Set it up with one prompt. After that, type <code>/new-video</code> and say what the video is about.</p>
-<p>You need a computer, <a href="https://nodejs.org">Node.js</a> and <a href="https://claude.com/product/claude-code">Claude Code</a>. Claude Code comes with a paid Claude plan; the free plan doesn't include it. Remotion, the tool that turns code into video, is free for you and for companies of up to 3 employees.</p>
+<p>Set it up with one prompt. After that, ask for a new video and say what it's about.</p>
+<p>You need a computer and one of these: <a href="https://claude.com/product/claude-code">Claude Code</a>, which comes with a paid Claude plan, or <a href="https://learn.chatgpt.com/docs/quickstart">Codex</a>, which comes with ChatGPT (the free plan has tighter limits). Remotion, the tool that turns code into video, is free for you and for companies of up to 3 employees.</p>
 <p class="dim">On your phone? Send yourself this link: the next steps need a computer.</p>
 </div>
 <figure class="pair">
@@ -56,68 +56,67 @@ ol{margin:0 0 16px;padding-left:22px}
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="in step">
-<div><h2>1. Install it</h2>
-<p>Open the terminal and paste these, one at a time.</p>
-<p class="dim">If it asks to install <code>create-video</code>, type&nbsp;y.</p></div>
-<div id="cmds">
-<div class="cmd"><code>npx create-video@latest --yes --blank my-video</code><button type="button">Copy</button></div>
-<div class="cmd"><code>cd my-video</code><button type="button">Copy</button></div>
-<div class="cmd"><code>npx remotion skills add</code><button type="button">Copy</button></div>
-<div class="cmd"><code>claude</code><button type="button">Copy</button></div>
-</div>
-
+<div><h2>1. Open a new folder</h2></div>
+<div><p>Make an empty folder, for example <code>my-videos</code>. Open it in Claude Code or in Codex, in the desktop app or wherever you use them.</p></div>
 </div></section>
 
 <section class="band tint"><div class="in step">
-<div><h2>2. Paste this prompt into Claude Code</h2>
-<p>That's the <code>claude</code> you just opened. Change <mark>the three lines in blue</mark> to yours. The rest stays.</p>
-<p class="dim">Claude asks before it makes files or runs commands: say yes to the ones for this project. One of them creates <code>/new-video</code>.</p></div>
-<div class="prompt"><pre id="prompt">Set up this Remotion project so I can make a new video any time by typing /new-video. Don't make a video yet.
+<div><h2>2. Paste this prompt</h2>
+<p>It's the same for Claude Code and Codex. Change <mark>the three lines in blue</mark> to yours. The rest stays.</p>
+<p class="dim">It installs what it needs by itself. When it asks for permission, say yes to what belongs to this folder. If you don't have Node.js, a free tool it needs, it tells you where to get it.</p></div>
+<div class="prompt"><pre id="prompt">Set up a video maker in this folder, so I can ask you for a new video any time. Don't make a video yet.
 
 <mark>My name or my app's: Early Loaf
 What it's about, and who for: a small bakery that opens at 6 am, for people on their way to work.
 Colors and feel: deep blue, cream, orange. Calm and warm.</mark>
 
-Build these three things:
+First install Remotion, the tool that turns code into video. Run the commands yourself, and ask me when you need permission:
+- Check that Node.js is installed. If it isn't, tell me to get it from nodejs.org, and wait.
+- Run: npx --yes create-video@latest --yes --blank new-project
+- Move everything from new-project into this folder, hidden files too, except its .git folder. Then delete new-project.
+- Run: npx remotion skills add
+
+Then build these three things:
 
 1. src/brand.ts: my name, colors and font in one place. Every video reads them from here. Get the font from @remotion/google-fonts, so it looks the same on any computer.
 
-2. CLAUDE.md: the rules for every video.
+2. AGENTS.md: the rules for every video. Also make a CLAUDE.md with one line, @AGENTS.md, so Claude Code and Codex read the same rules.
+- When I ask for a new video, follow the new-video skill.
 - Vertical, 1080x1920, 30 fps, about 10 seconds, unless I ask for something else.
 - Draw everything with shapes. No stock pictures, no downloads, no sound. If I put a picture or a logo in public/, you can use it.
 - At most 7 words on screen at a time, big enough to read on a phone. Keep words out of the top 15% and the bottom 20%.
-- The drawing comes first: it fills at least half the screen, and it stays and changes from one scene to the next. No scene is only words, except the last.
+- Words get their own empty space. Never put them on top of a drawing.
+- The drawing comes first: it is big, at least half the height of the screen, and it stays and changes from one scene to the next. No scene is only words, except the last.
 - One thing moves at a time, and nothing just pops in.
 - Each video lives in its own folder, src/videos/&lt;short-name&gt;/, with its words and times in config.ts. Never change my other videos.
 - When I correct something that should hold for every video, add it to this list.
 
-3. A skill in .claude/skills/new-video/SKILL.md that does this, in order:
-- Ask me three things: what the video is about, what the first second shows, and how it ends. Skip what I already wrote after the command.
+3. A skill called new-video, in .agents/skills/new-video/SKILL.md, with the same file in .claude/skills/new-video/SKILL.md. Its description says to use it whenever I ask for a new video. It does this, in order:
+- Ask me three things: what the video is about, what the first second shows, and how it ends. Skip what I already told you.
 - Before any code, show me the video as 3 or 4 scenes, one line each: the words on screen and the one thing that moves. Wait for my OK.
 - Build it, and add it to src/Root.tsx.
-- Render one still per scene and one from the middle of each move, and look at them. Fix anything cut off, overlapping or hard to read. Then do it once more.
+- Render one still per scene and one from the middle of each move, and look at each one next to the rules in AGENTS.md. Fix every rule it breaks, and anything cut off, overlapping or hard to read. Then do it once more.
 - Render it to out/&lt;short-name&gt;.mp4. Tell me in three lines what you made, where it is, and which line to change first.
 
-When you finish, check that the project has no errors, and tell me in three lines how to make my first video. Remind me to close and reopen Claude Code first, so it finds /new-video.</pre>
+When you finish, check that the project has no errors, and tell me in three lines how to ask for my first video.</pre>
 <button type="button">Copy the prompt</button></div>
 </div></section>
 
 <section class="band"><div class="in step">
-<div><h2>3. Make a video</h2>
-<p>Close Claude Code with <code>/exit</code> and open it again, so it finds the new command.</p>
-<p class="dim">Another day, start with <code>cd my-video</code>.</p></div>
+<div><h2>3. Ask for a video</h2>
+<p>Say it in plain words, in the same chat or in a new one in that folder.</p></div>
 <div>
-<div class="cmd"><code>claude</code><button type="button">Copy</button></div>
-<div class="cmd"><code>/new-video</code><button type="button">Copy</button></div>
-<ol><li>It asks what the video is about, what the first second shows and how it ends.</li>
+<div class="cmd"><code>New video: our cinnamon rolls, only on Saturdays.</code><button type="button">Copy</button></div>
+<ol><li>It asks what it still needs to know: what the video is about, what the first second shows and how it ends.</li>
 <li>It shows you the scenes. Change what you want, then say OK.</li>
 <li>Your video is in the <code>out</code> folder. Your other videos stay as they were.</li></ol>
-<p>The setup took Claude about four minutes, and each of these videos about three. If it stops halfway, type "go on". If you don't like something, tell it in plain words. If it should hold for every video, say that too.</p></div>
+<p>In our tests, the setup took between two and five minutes and each video between three and ten. If it stops halfway, type "go on". If you don't like something, tell it in plain words. If it should hold for every video, say that too.</p>
+<p class="dim">Prefer a command? It's <code>/new-video</code> in Claude Code and <code>$new-video</code> in Codex. If it doesn't show up, open the folder again.</p></div>
 </div></section>
 
 <section class="band tint"><div class="in step">
 <div><h2>Just want the prompt from the video?</h2>
-<p>This is the one that made the plant ad. It makes one video, with no setup to keep. Do step 1, then paste this instead.</p></div>
+<p>This is the one that made the plant ad. Do steps 1 and 2 first, then paste it in the same chat.</p></div>
 <div class="prompt"><pre>Make a 10-second vertical video with Remotion in this project (1080x1920, 30 fps).
 
 <mark>It's about: an app that texts you when your plants are thirsty.
@@ -137,11 +136,11 @@ How to work:
 
 <section class="band"><div class="in step">
 <div><h2>Why it works</h2></div>
-<div><p>Claude looks at pictures of its own video before it finishes. In the cinnamon roll video, the steam ran into the words. Claude saw it and moved it.</p></div>
+<div><p>The AI looks at pictures of its own video before it finishes. In the cinnamon roll video, the steam ran into the words. Claude saw it and moved it.</p></div>
 </div></section>
 
 <footer class="band"><div class="in"><p>Made by CyberMate, <strong>@cybermatetv</strong> on Instagram and YouTube.</p>
-<p class="dim">Not made or endorsed by Remotion or Anthropic. Steps checked on 22 December 2026.</p></div></footer>
+<p class="dim">Not made or endorsed by Remotion, Anthropic or OpenAI. Steps checked on 22 December 2026.</p></div></footer>
 
 <script>
 {

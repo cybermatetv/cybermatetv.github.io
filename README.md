@@ -1,5 +1,5 @@
 # CyberMate guides
 
-The guides that go with the videos of @cybermatetv.
+The guides that go with the videos of @cybermatetv. Each guide's address is the word its video asks you to comment.
 
-- [Set up your own video maker](https://cybermatetv.github.io/video/)
+- VIDEO: [Set up your own video maker](https://cybermatetv.github.io/video/)

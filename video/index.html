@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Set up your own video maker</title>
+<meta name="description" content="Set it up with one prompt. After that, type /new-video and say what the video is about.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#020914;--panel:#1a1a42;--ink:#fdfbf7;--dim:#b9bbe0;--you:#5ee7ff;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,18px)}
+.in{max-width:1080px;margin:auto}
+.tint{background:var(--panel)}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:800;margin:0 0 20px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;font-weight:800;margin:0 0 12px}
+p{margin:0 0 16px;max-width:62ch}
+p:last-child{margin-bottom:0}
+a{color:var(--you);text-underline-offset:3px}
+code{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere}
+.dim{color:var(--dim)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:clamp(24px,5vw,64px);align-items:center}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0}
+video{display:block;width:100%;aspect-ratio:9/16;border-radius:16px;background:#0b1024}
+figcaption{grid-column:1/-1;font-size:15px;color:var(--dim)}
+.step{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:start}
+.cmd{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:12px;padding:8px 8px 8px 16px;margin:0 0 10px}
+.cmd code{flex:1}
+.prompt{background:var(--bg);border-radius:16px;padding:20px}
+pre{margin:0 0 18px;font:15px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+mark{background:none;color:var(--you);font-weight:500}
+button{font:600 16px/1 'Plus Jakarta Sans',system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);cursor:pointer;flex:none}
+button:hover{background:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--you);outline-offset:3px}
+.prompt button{width:100%}
+.end{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px)}
+ul{margin:0;padding-left:20px}li{margin-bottom:8px}
+ol{margin:0 0 16px;padding-left:22px}
+@media(max-width:760px){.hero,.step,.end{grid-template-columns:minmax(0,1fr)}pre{font-size:14px}}
+</style>
+</head>
+<body>
+<section class="band"><div class="in hero">
+<div>
+<h1>Your own video maker, set up once</h1>
+<p>Set it up with one prompt. After that, type <code>/new-video</code> and say what the video is about.</p>
+<p>You need a computer, <a href="https://nodejs.org">Node.js</a> and <a href="https://claude.com/product/claude-code">Claude Code</a>. Claude Code comes with a paid Claude plan; the free plan doesn't include it. Remotion, the tool that turns code into video, is free for you and for companies of up to 3 employees.</p>
+<p class="dim">On your phone? Send yourself this link: the next steps need a computer.</p>
+</div>
+<figure class="pair">
+<video id="v1" src="made-1.mp4" poster="made-1.jpg" muted loop playsinline preload="metadata" aria-label="A dark street with one lit window. The bakery door opens, the sun comes up, and it ends on Early Loaf, Open at 6."></video>
+<video id="v2" src="made-2.mp4" poster="made-2.jpg" muted loop playsinline preload="metadata" aria-label="A cinnamon roll comes out of the oven and gets its icing. It ends on Cinnamon rolls, Saturdays only."></video>
+<figcaption>One setup, two videos. The bakery isn't real.</figcaption>
+</figure>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in step">
+<div><h2>1. Install it</h2>
+<p>Open the terminal and paste these, one at a time.</p>
+<p class="dim">If it asks to install <code>create-video</code>, type&nbsp;y.</p></div>
+<div id="cmds">
+<div class="cmd"><code>npx create-video@latest --yes --blank my-video</code><button type="button">Copy</button></div>
+<div class="cmd"><code>cd my-video</code><button type="button">Copy</button></div>
+<div class="cmd"><code>npx remotion skills add</code><button type="button">Copy</button></div>
+<div class="cmd"><code>claude</code><button type="button">Copy</button></div>
+</div>
+
+</div></section>
+
+<section class="band tint"><div class="in step">
+<div><h2>2. Paste this prompt into Claude Code</h2>
+<p>That's the <code>claude</code> you just opened. Change <mark>the three lines in blue</mark> to yours. The rest stays.</p>
+<p class="dim">Claude asks before it makes files or runs commands: say yes to the ones for this project. One of them creates <code>/new-video</code>.</p></div>
+<div class="prompt"><pre id="prompt">Set up this Remotion project so I can make a new video any time by typing /new-video. Don't make a video yet.
+
+<mark>My name or my app's: Early Loaf
+What it's about, and who for: a small bakery that opens at 6 am, for people on their way to work.
+Colors and feel: deep blue, cream, orange. Calm and warm.</mark>
+
+Build these three things:
+
+1. src/brand.ts: my name, colors and font in one place. Every video reads them from here. Get the font from @remotion/google-fonts, so it looks the same on any computer.
+
+2. CLAUDE.md: the rules for every video.
+- Vertical, 1080x1920, 30 fps, about 10 seconds, unless I ask for something else.
+- Draw everything with shapes. No stock pictures, no downloads, no sound. If I put a picture or a logo in public/, you can use it.
+- At most 7 words on screen at a time, big enough to read on a phone. Keep words out of the top 15% and the bottom 20%.
+- The drawing comes first: it fills at least half the screen, and it stays and changes from one scene to the next. No scene is only words, except the last.
+- One thing moves at a time, and nothing just pops in.
+- Each video lives in its own folder, src/videos/&lt;short-name&gt;/, with its words and times in config.ts. Never change my other videos.
+- When I correct something that should hold for every video, add it to this list.
+
+3. A skill in .claude/skills/new-video/SKILL.md that does this, in order:
+- Ask me three things: what the video is about, what the first second shows, and how it ends. Skip what I already wrote after the command.
+- Before any code, show me the video as 3 or 4 scenes, one line each: the words on screen and the one thing that moves. Wait for my OK.
+- Build it, and add it to src/Root.tsx.
+- Render one still per scene and one from the middle of each move, and look at them. Fix anything cut off, overlapping or hard to read. Then do it once more.
+- Render it to out/&lt;short-name&gt;.mp4. Tell me in three lines what you made, where it is, and which line to change first.
+
+When you finish, check that the project has no errors, and tell me in three lines how to make my first video. Remind me to close and reopen Claude Code first, so it finds /new-video.</pre>
+<button type="button">Copy the prompt</button></div>
+</div></section>
+
+<section class="band"><div class="in step">
+<div><h2>3. Make a video</h2>
+<p>Close Claude Code with <code>/exit</code> and open it again, so it finds the new command.</p>
+<p class="dim">Another day, start with <code>cd my-video</code>.</p></div>
+<div>
+<div class="cmd"><code>claude</code><button type="button">Copy</button></div>
+<div class="cmd"><code>/new-video</code><button type="button">Copy</button></div>
+<ol><li>It asks what the video is about, what the first second shows and how it ends.</li>
+<li>It shows you the scenes. Change what you want, then say OK.</li>
+<li>Your video is in the <code>out</code> folder. Your other videos stay as they were.</li></ol>
+<p>The setup took Claude about four minutes, and each of these videos about three. If it stops halfway, type "go on". If you don't like something, tell it in plain words. If it should hold for every video, say that too.</p></div>
+</div></section>
+
+<section class="band tint"><div class="in step">
+<div><h2>Just want the prompt from the video?</h2>
+<p>This is the one that made the plant ad. It makes one video, with no setup to keep. Do step 1, then paste this instead.</p></div>
+<div class="prompt"><pre>Make a 10-second vertical video with Remotion in this project (1080x1920, 30 fps).
+
+<mark>It's about: an app that texts you when your plants are thirsty.
+The first second shows: a plant that has gone droopy.
+It ends on: the app's name, "Thirsty", and "Coming Saturday".</mark>
+
+How to work:
+1. Before any code, write the video as 3 or 4 scenes, one line each: the words on screen and the one thing that moves.
+2. Put every word, color and time in one file, src/video.config.ts, so I can change the video without touching the rest.
+3. Draw everything with shapes. No stock pictures, no downloads, no sound.
+4. At most 7 words on screen at a time, big enough to read on a phone. Keep words out of the top 15% and the bottom 20%.
+5. One thing moves at a time, and nothing just pops in.
+6. Render one still per scene and look at it. Fix anything cut off, overlapping or hard to read. Then do it once more.
+7. Render the video to out/video.mp4. Tell me in three lines what you made, and which line to change first.</pre>
+<button type="button">Copy this prompt</button></div>
+</div></section>
+
+<section class="band"><div class="in step">
+<div><h2>Why it works</h2></div>
+<div><p>Claude looks at pictures of its own video before it finishes. In the cinnamon roll video, the steam ran into the words. Claude saw it and moved it.</p></div>
+</div></section>
+
+<footer class="band"><div class="in"><p>Made by CyberMate, <strong>@cybermatetv</strong> on Instagram and YouTube.</p>
+<p class="dim">Not made or endorsed by Remotion or Anthropic. Steps checked on 22 December 2026.</p></div></footer>
+
+<script>
+{
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+for (const v of document.querySelectorAll('video')) {
+  if (still) v.controls = true;
+  else v.play().catch(() => { v.controls = true; });
+}
+for (const b of document.querySelectorAll('button')) {
+  const label = b.textContent;
+  b.addEventListener('click', async () => {
+    const box = b.parentElement.querySelector('pre,code');
+    try {
+      await navigator.clipboard.writeText(box.textContent);
+      b.textContent = 'Copied';
+    } catch {
+      getSelection().selectAllChildren(box);
+      b.textContent = 'Selected: now copy';
+    }
+    setTimeout(() => { b.textContent = label; }, 2000);
+  });
+}
+}
+</script>
+</body>
+</html>

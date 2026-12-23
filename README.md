@@ -3,3 +3,4 @@
 The guides that go with the videos of @cybermatetv. Each guide's address is the word its video asks you to comment.
 
 - VIDEO: [Set up your own video maker](https://cybermatetv.github.io/video/)
+- RUST: [Does your project need Rust?](https://cybermatetv.github.io/rust/)

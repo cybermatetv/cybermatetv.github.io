@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Does your project need Rust?</title>
+<meta name="description" content="One prompt for Claude Code or Codex. It reads your project and tells you yes, only one part, or no, and why.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#020914;--panel:#1a1a42;--ink:#fdfbf7;--dim:#b9bbe0;--you:#5ee7ff;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,18px)}
+.in{max-width:1080px;margin:auto}
+.tint{background:var(--panel)}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:800;margin:0 0 20px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;font-weight:800;margin:0 0 12px}
+p{margin:0 0 16px;max-width:62ch}
+p:last-child{margin-bottom:0}
+a{color:var(--you);text-underline-offset:3px}
+code{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere}
+.dim{color:var(--dim)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:clamp(24px,5vw,64px);align-items:center}
+.says{margin:0}
+.says div{background:var(--panel);border-radius:16px;padding:18px 20px;margin:0 0 12px}
+.says b{display:block;font-size:28px;line-height:1.15;font-weight:800;margin:0 0 6px}
+.says span{display:block;font-size:15px;color:var(--dim)}
+.says p{margin:6px 0 0}
+figcaption{font-size:15px;color:var(--dim)}
+.step{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:start}
+.cmd{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:12px;padding:8px 8px 8px 16px;margin:0 0 10px}
+.cmd code{flex:1}
+.prompt{background:var(--bg);border-radius:16px;padding:20px}
+pre{margin:0 0 18px;font:15px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+mark{background:none;color:var(--you);font-weight:500}
+button{font:600 16px/1 'Plus Jakarta Sans',system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);cursor:pointer;flex:none}
+button:hover{background:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--you);outline-offset:3px}
+.prompt button{width:100%}
+.end{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px)}
+ul{margin:0;padding-left:20px}li{margin-bottom:8px}
+ol{margin:0 0 16px;padding-left:22px}
+@media(max-width:760px){.hero,.step,.end{grid-template-columns:minmax(0,1fr)}pre{font-size:14px}}
+</style>
+</head>
+<body>
+<section class="band"><div class="in hero">
+<div>
+<h1>Does your project need Rust?</h1>
+<p>Paste one prompt. Your AI reads your project and answers yes, only one part, or no, and shows you why. It only looks: it changes nothing.</p>
+<p>You need your project on a computer and one of these: <a href="https://claude.com/product/claude-code">Claude Code</a>, which comes with a paid Claude plan, or <a href="https://learn.chatgpt.com/docs/quickstart">Codex</a>, which comes with ChatGPT (the free plan has tighter limits).</p>
+<p class="dim">On your phone, or your project isn't in a folder? Paste the prompt into any AI chat. It asks you two questions first.</p>
+</div>
+<figure class="says">
+<div><b>No</b><span>A recipe app, 200 people</span><p>Your own code isn't the slow part.</p></div>
+<div><b>Only one part</b><span>A site that finds birds in recordings</span><p>One step takes 345 of the 360 seconds.</p></div>
+<div><b>Yes</b><span>A security camera, starting from zero</span><p>A stranger can send a name that's too long and write over the camera's memory.</p></div>
+<figcaption>What it answered in our tests, shortened to one reason each. The projects are made up.</figcaption>
+</figure>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in step">
+<div><h2>1. Open your project</h2></div>
+<div><p>Open its folder in Claude Code or in Codex, in the desktop app or wherever you use them. Nothing built yet? Open an empty folder: it tells you what to build it in.</p>
+<p class="dim">The AI you use receives the files it reads. If the project belongs to your work, ask first.</p></div>
+</div></section>
+
+<section class="band tint"><div class="in step">
+<div><h2>2. Paste this prompt</h2>
+<p>It's the same for Claude Code and Codex. Change <mark>the two lines in blue</mark> to yours. The rest stays.</p>
+<p class="dim">In our tests the answer took less than a minute.</p></div>
+<div class="prompt"><pre id="prompt">Does my project need Rust? Answer for this one project, not in general.
+
+<mark>My project: a recipe app. About 200 people use it.
+What bothers me today: nothing big. I keep hearing Rust is faster.</mark>
+
+Look first, don't touch:
+- If you can see my project's files, read the ones that matter: what it's written in, where the heavy work happens, and what comes in from strangers (uploads, messages, the internet). Don't open files with passwords or keys. Don't change, install or run anything.
+- If you can't see any files, ask me what it's written in and what it spends most of its time doing. Then wait for my answer.
+- If nothing is built yet, don't ask: answer from what I told you, and tell me what to build it in.
+
+Then weigh three things:
+- Speed: is my own code the slow part, or is it waiting for something else?
+- Safety: could a memory bug let someone in, or does my language already prevent that?
+- AI: if an AI writes my code, would Rust catch mistakes that my project lets through today?
+
+Answer in under 250 words. I don't code: use everyday words, and explain any technical word you can't avoid.
+1. The verdict in one line: yes, only one part, or no.
+2. The two reasons that decided it. For each one, name the file or the fact in my project that shows it.
+3. What Rust would cost me here: time, people, ready-made parts I'd lose.
+4. If it's "only one part": which part, and the smallest test that would prove it: what to build, what to measure, and the number that would make it worth it.
+5. If it's "no": what to do instead about what bothers me.
+6. What you had to guess.
+Don't sell me Rust. "No" is a good answer.</pre>
+<button type="button">Copy the prompt</button></div>
+</div></section>
+
+<section class="band"><div class="in step">
+<div><h2>3. Read the reasons, not only the verdict</h2></div>
+<div><p>Two AIs can disagree. On the bird site, Codex said "only one part" and Claude said no, try a cheaper fix first. Both pointed at the same slow step, and that was the useful part.</p>
+<p>If it says yes or only one part, do the small test it gives you before you rewrite anything. If it didn't give you one, ask for it.</p></div>
+</div></section>
+
+<section class="band tint"><div class="in step">
+<div><h2>If the answer is no</h2>
+<p>You can still get the part of Rust that helps most when an AI writes your code: a strict check that stops mistakes before the app runs.</p>
+<p>This prompt does change files, so save a copy of your project first. Then paste it in the same chat.</p>
+<p class="dim">It may ask to install a free checker, or for a fact only you know, like a phone number. Your app won't start until the check passes.</p></div>
+<div class="prompt"><pre>Give this project a check like Rust's: one that stops a mistake before the program runs. Don't change the language.
+
+1. Tell me in one line what this project is written in and what checks it has today.
+2. Turn on the strictest check that language has. Ask me before you install anything.
+3. Put it in one command, and make the program refuse to start if the check fails.
+4. Run it. Show me the three worst things it found, in plain words: what would have happened to someone using this?
+5. Fix them and run it again. Never silence a check to make it pass.
+6. If the fix needs a real fact you don't have, like a phone number, a price or a date, never make one up, not even an example. Leave that error in place, finish the rest, and end by asking me for it. The check can keep failing until I answer.
+7. Write down, where you'll read it next time, that this command runs after every change, before you say something is done.</pre>
+<button type="button">Copy this prompt</button></div>
+</div></section>
+
+<section class="band"><div class="in step">
+<div><h2>See Rust stop a mistake</h2>
+<p>This works on your phone, with nothing to install.</p></div>
+<div><ol><li>Open <a href="https://play.rust-lang.org">play.rust-lang.org</a> and delete what's there.</li>
+<li>Paste this and press Run.</li></ol>
+<div class="prompt" style="background:var(--panel);margin:0 0 16px"><pre>fn main() {
+    let floor = String::from("21");
+    drop(floor);
+    println!("Going to floor {floor}");
+}</pre>
+<button type="button">Copy the code</button></div>
+<p>It won't run. The program throws the floor number away and then tries to use it: a memory mistake. Delete the line with <code>drop</code> and it runs.</p></div>
+</div></section>
+
+<footer class="band"><div class="in"><p>Made by CyberMate, <strong>@cybermatetv</strong> on Instagram and YouTube.</p>
+<p class="dim">Not made or endorsed by the Rust Foundation, Anthropic or OpenAI. Steps checked on 22 December 2026.</p></div></footer>
+
+<script>
+{
+for (const b of document.querySelectorAll('button')) {
+  const label = b.textContent;
+  b.addEventListener('click', async () => {
+    const box = b.parentElement.querySelector('pre,code');
+    try {
+      await navigator.clipboard.writeText(box.textContent);
+      b.textContent = 'Copied';
+    } catch {
+      getSelection().selectAllChildren(box);
+      b.textContent = 'Selected: now copy';
+    }
+    setTimeout(() => { b.textContent = label; }, 2000);
+  });
+}
+}
+</script>
+</body>
+</html>

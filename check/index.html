@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make Claude check its own work</title>
+<meta name="description" content="Five rules to paste into Claude once. It checks its work before it answers and tells you what it checked.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#020914;--panel:#1a1a42;--ink:#fdfbf7;--dim:#b9bbe0;--you:#5ee7ff;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,18px)}
+.in{max-width:1080px;margin:auto}
+.tint{background:var(--panel)}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:800;margin:0 0 20px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;font-weight:800;margin:0 0 12px}
+p{margin:0 0 16px;max-width:62ch}
+p:last-child{margin-bottom:0}
+a{color:var(--you);text-underline-offset:3px}
+code{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere}
+.dim{color:var(--dim)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:clamp(24px,5vw,64px);align-items:center}
+.says{margin:0}
+.says div{background:var(--panel);border-radius:16px;padding:18px 20px;margin:0 0 12px}
+.says b{display:block;font-size:28px;line-height:1.15;font-weight:800;margin:0 0 6px}
+.says span{display:block;font-size:15px;color:var(--dim)}
+.says p{margin:6px 0 0}
+figcaption{font-size:15px;color:var(--dim)}
+.step{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:start}
+.cmd{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:12px;padding:8px 8px 8px 16px;margin:0 0 10px}
+.cmd code{flex:1}
+.prompt{background:var(--bg);border-radius:16px;padding:20px}
+pre{margin:0 0 18px;font:15px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+mark{background:none;color:var(--you);font-weight:500}
+button{font:600 16px/1 'Plus Jakarta Sans',system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);cursor:pointer;flex:none}
+button:hover{background:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--you);outline-offset:3px}
+.prompt button{width:100%}
+.end{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px)}
+ul{margin:0;padding-left:20px}li{margin-bottom:8px}
+ol{margin:0 0 16px;padding-left:22px}
+@media(max-width:760px){.hero,.step,.end{grid-template-columns:minmax(0,1fr)}pre{font-size:14px}}
+</style>
+</head>
+<body>
+<section class="band"><div class="in hero">
+<div>
+<h1>Make Claude check its own work</h1>
+<p>Paste these rules once. From then on, when you ask for something with numbers, dates, names or facts, Claude checks its answer before you see it, and tells you what it checked.</p>
+<p class="dim">A check finds mistakes. It doesn't promise there are none left, so look yourself when it really matters.</p>
+</div>
+<figure class="says">
+<div><b>Checked:</b><span>The last line of an answer, from our tests, shortened</span><p>I added all 27 lines and again by store. I removed the duplicate entry. I'm not sure whether it's a double entry or a real second purchase.</p></div>
+<figcaption>With the rules, 15 of 15 answers ended with a line like this. Without them, none did. The receipts are made up.</figcaption>
+</figure>
+</div></section>
+
+<section class="band tint"><div class="in step">
+<div><h2>1. Copy the rules</h2>
+<p>They work as they are. You don't have to change anything.</p></div>
+<div class="prompt"><pre>Check your own work before you answer me, every time I ask for something with numbers, dates, names or facts I'll rely on. I shouldn't have to ask.
+
+1. Do the job. Then go back to what I gave you, one item at a time, and compare it with your answer. Rereading your answer doesn't count.
+2. Look for anything counted twice, left out, mixed up or made up.
+3. Do every sum a second way.
+4. Fix what you find before you answer.
+5. End with one line that starts with "Checked:". Say what you checked, what you fixed and what you're not sure about. If you couldn't check something, say so.
+
+For small talk or a quick opinion, skip this.</pre>
+<button type="button">Copy the rules</button></div>
+</div></section>
+
+<section class="band"><div class="in step">
+<div><h2>2. Paste them once</h2></div>
+<div><p><strong>In Claude:</strong> click your initials in the lower left corner, then Settings, then "Your Claude". Paste the rules under "Instructions". They apply to all your conversations.</p>
+<p><strong>In ChatGPT:</strong> open Settings, then Personalization, and paste them under "Custom instructions". On a phone: Settings, then "Customize ChatGPT".</p>
+<p class="dim">Can't find it? Paste the rules at the start of a chat. They then count for that chat only.</p></div>
+</div></section>
+
+<section class="band tint"><div class="in step">
+<div><h2>3. Try it</h2></div>
+<div><p>Open a new chat and ask for something you can check yourself: a list to add up, a trip to split, the dates in a long email. Look for the line that starts with "Checked:" and read what it wasn't sure about. That part is for you.</p>
+<p>Only need it once? End your message with "Then go back and check it." Better still, say what to check: "Go back and check every receipt."</p></div>
+</div></section>
+
+<section class="band"><div class="in step">
+<div><h2>The prompt from the video</h2>
+<p>This one is for a job you do again and again. Claude does the job, builds its own check for it, and offers to repeat it on a schedule.</p>
+<p>You need a computer, the <a href="https://claude.com/download">Claude desktop app</a> and a paid Claude plan. Put your files in a folder, open that folder in the Code tab, and paste this. Change <mark>the three lines in blue</mark> to yours.</p>
+<p class="dim">Claude receives the files it reads, so leave out what you wouldn't share. The schedule runs only while the app is open and the computer is awake. No computer? Paste it into a normal chat: you get the job and the check, not the schedule.</p></div>
+<div class="prompt" style="background:var(--panel)"><pre>Set yourself up to do a job for me from now on. I'll give you the goal, not the steps. You check your own work before you tell me it's done.
+
+<mark>The job: add up my receipts and tell me what I spent, and on what.
+A good result: every receipt counted once, and a total I can trust.
+How often: every Friday at 5 pm.</mark>
+
+Look first:
+- If you can see my files, look at what's here. Don't open files with passwords or keys.
+- If something you need is missing and you can't work it out, ask me, at most three questions. Never make up a fact.
+- If you can't see any files, skip to "No files" below.
+
+Then build two things in this folder:
+1. CLAUDE.md: the goal, what a good result is, and what you must never do: change or delete my originals, send anything, buy anything. Everyday words, under 20 lines. If there is one already, add to it and keep what's there.
+2. A skill called verify, in .claude/skills/verify/SKILL.md: how you check this job before you say it's done. It must be a real check that can fail, like doing the sum a second way or going back to each original, not "read it again". If there is a verify skill already, give yours another name.
+
+Now do the job once. Run the check. Fix what it finds, and save the result in a new file.
+
+Then tell me, in under 150 words and without technical words:
+- the result
+- what the check looked at, and what it caught
+- what you're not sure about
+
+Last, ask me if I want this on the schedule above. Don't schedule anything before I say yes. When I do, set it up on this computer, and remind me that the Claude app has to be open and the computer awake. If you can't schedule from here, say so and give me one sentence to paste in the Claude desktop app.
+
+No files: write me one block of instructions that I can paste into a Claude project, with the goal, what a good result is, what never to do, and how to check the work before answering. Under 150 words. Then ask me for what you need to do the job once.</pre>
+<button type="button">Copy the prompt</button></div>
+</div></section>
+
+<footer class="band tint"><div class="in"><p>The idea comes from Boris Cherny, head of Claude Code at Anthropic, who <a href="https://x.com/bcherny/status/2135821789733499201">gives Claude a way to check its work</a>.</p>
+<p>Made by CyberMate, <strong>@cybermatetv</strong> on Instagram and YouTube.</p>
+<p class="dim">Not made or endorsed by Anthropic or OpenAI. Steps read on their help pages on 24 December 2026.</p></div></footer>
+
+<script>
+{
+for (const b of document.querySelectorAll('button')) {
+  const label = b.textContent;
+  b.addEventListener('click', async () => {
+    const box = b.parentElement.querySelector('pre,code');
+    try {
+      await navigator.clipboard.writeText(box.textContent);
+      b.textContent = 'Copied';
+    } catch {
+      getSelection().selectAllChildren(box);
+      b.textContent = 'Selected: now copy';
+    }
+    setTimeout(() => { b.textContent = label; }, 2000);
+  });
+}
+}
+</script>
+</body>
+</html>

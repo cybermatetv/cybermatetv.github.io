@@ -4,3 +4,4 @@ The guides that go with the videos of @cybermatetv. Each guide's address is the 
 
 - VIDEO: [Set up your own video maker](https://cybermatetv.github.io/video/)
 - RUST: [Does your project need Rust?](https://cybermatetv.github.io/rust/)
+- CHECK: [Make Claude check its own work](https://cybermatetv.github.io/check/)

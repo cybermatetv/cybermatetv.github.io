@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grill me first</title>
+<meta name="description" content="Paste it once. Then say &quot;Grill me first&quot; and your AI asks you one short question at a time before it starts.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#020914;--panel:#1a1a42;--ink:#fdfbf7;--dim:#b9bbe0;--you:#5ee7ff;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,18px)}
+.in{max-width:1080px;margin:auto}
+.tint{background:var(--panel)}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:800;margin:0 0 20px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;font-weight:800;margin:0 0 12px}
+p{margin:0 0 16px;max-width:62ch}
+p:last-child{margin-bottom:0}
+a{color:var(--you);text-underline-offset:3px}
+code{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere}
+.dim{color:var(--dim)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:clamp(24px,5vw,64px);align-items:center}
+.says{margin:0}
+.says div{background:var(--panel);border-radius:16px;padding:18px 20px;margin:0 0 12px}
+.says b{display:block;font-size:28px;line-height:1.15;font-weight:800;margin:0 0 6px}
+.says span{display:block;font-size:15px;color:var(--dim)}
+.says p{margin:6px 0 0}
+figcaption{font-size:15px;color:var(--dim)}
+.step{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:start}
+.cmd{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:12px;padding:8px 8px 8px 16px;margin:0 0 10px}
+.cmd code{flex:1}
+.prompt{background:var(--bg);border-radius:16px;padding:20px}
+pre{margin:0 0 18px;font:15px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+mark{background:none;color:var(--you);font-weight:500}
+button{font:600 16px/1 'Plus Jakarta Sans',system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);cursor:pointer;flex:none}
+button:hover{background:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--you);outline-offset:3px}
+.prompt button{width:100%}
+.end{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px)}
+ul{margin:0;padding-left:20px}li{margin-bottom:8px}
+ol{margin:0 0 16px;padding-left:22px}
+@media(max-width:760px){.hero,.step,.end{grid-template-columns:minmax(0,1fr)}pre{font-size:14px}}
+</style>
+</head>
+<body>
+<section class="band"><div class="in hero">
+<div>
+<h1>Grill me first</h1>
+<p>AI guesses what you didn't tell it. Add "Grill me first." to any request and it asks you before it starts.</p>
+<p>Those three words work with nothing installed, but the questions can come all at once: fifteen in the test in our video. Paste this once and they come one at a time, ten or so, each with a guess, so you can often just say yes.</p>
+<p class="dim">Free. It works in ChatGPT, Claude, Claude Code and Codex.</p>
+</div>
+<figure class="says">
+<div><b>Who's it for?</b><span>My guess: just you, on your phone.</span><p>Yes.</p></div>
+<div><b>Where will you use it?</b><span>My guess: at a gym, with machines.</span><p>No. At home, two dumbbells.</p></div>
+<div><b>Anything you can't do?</b><span>My guess: nothing. Jumping is fine.</span><p>Bad knee. No jumping, no lunges.</p></div>
+<figcaption>Three of the questions Claude asked in one of our tests, shortened. The person is made up.</figcaption>
+</figure>
+</div></section>
+
+<section class="band tint"><div class="in step">
+<div><h2>1. Paste this once</h2>
+<p><strong>ChatGPT:</strong> Settings, Personalization, Custom instructions. On your phone: Settings, Customize ChatGPT.</p>
+<p><strong>Claude:</strong> your initials, Settings, "Your Claude", Instructions.</p>
+<p class="dim">Already have something there? Add this below it. It only changes what happens when you say "grill me".</p></div>
+<div class="prompt"><pre>When I say "grill me" or "grill me first", don't start the job yet. Interview me.
+
+1. Ask one question at a time, short and in everyday words. Then wait for my answer.
+2. Start with what would change the result most: who it's for, where and how they'll use it, what they have, and what they can't or won't do.
+3. With each question, give me your best guess, so I can just say yes.
+4. Let each answer shape the next question. Don't ask what you can work out or look up yourself. If I don't know, choose for me and say so.
+5. Stop when more answers wouldn't change the result, and after ten questions at most. If I say "go", stop asking.
+6. Always make the last one: "What haven't I asked that would bother you if I got it wrong?"
+7. Then tell me in five short lines what you'll make, what you'll leave out and what you're still guessing. Wait for my yes, and do exactly that.
+
+Never make up an answer I didn't give. If I don't say "grill me", work as usual.</pre>
+<button type="button">Copy the instructions</button></div>
+</div></section>
+
+<section class="band"><div class="in step">
+<div><h2>2. Open a new chat and try it</h2></div>
+<div><p>Ask for something you'd really use, and end with "Grill me first."</p>
+<ul><li>Write a message asking my boss for a raise. Grill me first.</li>
+<li>Plan a birthday dinner for eight. Grill me first.</li>
+<li>Give me a name for my dog. Grill me first.</li></ul>
+<p style="margin-top:16px">Correct its guesses. That's where the good part is. If you've had enough, say "go".</p></div>
+</div></section>
+
+<section class="band tint"><div class="in step">
+<div><h2>Want it as a skill?</h2>
+<p>A skill is the same text in a file your AI opens only when it needs it.</p>
+<p><strong>Claude Code or Codex:</strong> paste this prompt. It saves the same file in two folders, one for each, and doesn't touch a grill-me skill you already have.</p>
+<p><strong>Claude, on a computer:</strong> <a href="grill-me.zip" download>download grill-me.zip</a>, open <a href="https://claude.ai/customize/skills">claude.ai/customize/skills</a>, press +, then Create skill, then Upload a skill. It needs "Code execution and file creation" on, in Settings, Capabilities.</p>
+<p class="dim">Pick one: the instructions above or the skill, not both.</p></div>
+<div class="prompt"><pre>Add a skill called grill-me to my personal skills, so it works in every folder.
+
+- Save the same file in two places: ~/.claude/skills/grill-me/SKILL.md, where Claude Code looks, and ~/.agents/skills/grill-me/SKILL.md, where Codex looks. Do both, whichever one you are.
+- If there's already a grill-me skill in one of them, don't touch that one. Tell me, and ask what to do.
+- Write the file exactly as it is between the two lines of equals signs, and nothing else. Don't install or change anything more.
+
+==========
+---
+name: grill-me
+description: Interviews you before it starts, one short question at a time with a suggested answer. Use when the user says "grill me" or "grill me first", about anything they want made, planned, written or decided.
+---
+
+When I say "grill me" or "grill me first", don't start the job yet. Interview me.
+
+1. Ask one question at a time, short and in everyday words. Then wait for my answer.
+2. Start with what would change the result most: who it's for, where and how they'll use it, what they have, and what they can't or won't do.
+3. With each question, give me your best guess, so I can just say yes.
+4. Let each answer shape the next question. Don't ask what you can work out or look up yourself. If I don't know, choose for me and say so.
+5. Stop when more answers wouldn't change the result, and after ten questions at most. If I say "go", stop asking.
+6. Always make the last one: "What haven't I asked that would bother you if I got it wrong?"
+7. Then tell me in five short lines what you'll make, what you'll leave out and what you're still guessing. Wait for my yes, and do exactly that.
+
+Never make up an answer I didn't give. If I don't say "grill me", work as usual.
+==========
+
+Then read both files back, and tell me in two sentences that they're there and how to use it: I start a new session, ask for anything, and add "Grill me first."</pre>
+<button type="button">Copy the prompt</button></div>
+</div></section>
+
+<section class="band"><div class="in step">
+<div><h2>Where the idea comes from</h2></div>
+<div><p>Matt Pocock, who teaches developers to work with AI, made <a href="https://github.com/mattpocock/skills/blob/main/docs/productivity/grill-me.md">/grill-me</a>, a free skill for thinking a plan through. Ours is a shorter one, in our own words, for everyday things. For a big project, try his.</p>
+<p>Asking first doesn't make the AI right. Check what matters.</p></div>
+</div></section>
+
+<footer class="band"><div class="in"><p>Made by CyberMate, <strong>@cybermatetv</strong> on Instagram and YouTube.</p>
+<p class="dim">Not made or endorsed by Matt Pocock, Anthropic or OpenAI. Menu names read in the help pages on 24 December 2026; they can change.</p></div></footer>
+
+<script>
+{
+for (const b of document.querySelectorAll('button')) {
+  const label = b.textContent;
+  b.addEventListener('click', async () => {
+    const box = b.parentElement.querySelector('pre,code');
+    try {
+      await navigator.clipboard.writeText(box.textContent);
+      b.textContent = 'Copied';
+    } catch {
+      getSelection().selectAllChildren(box);
+      b.textContent = 'Selected: now copy';
+    }
+    setTimeout(() => { b.textContent = label; }, 2000);
+  });
+}
+}
+</script>
+</body>
+</html>

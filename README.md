@@ -7,3 +7,4 @@ The guides that go with the videos of @cybermatetv. Each guide's address is the 
 - CHECK: [Make Claude check its own work](https://cybermatetv.github.io/check/)
 - GRILL: [Make your AI ask you first](https://cybermatetv.github.io/grill/)
 - OOPS: [Swear at your AI](https://cybermatetv.github.io/oops/)
+- ARGUE: [Make two AIs argue](https://cybermatetv.github.io/argue/)

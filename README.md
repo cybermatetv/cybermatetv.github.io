@@ -8,3 +8,4 @@ The guides that go with the videos of @cybermatetv. Each guide's address is the 
 - GRILL: [Make your AI ask you first](https://cybermatetv.github.io/grill/)
 - OOPS: [Swear at your AI](https://cybermatetv.github.io/oops/)
 - ARGUE: [Make two AIs argue](https://cybermatetv.github.io/argue/)
+- SELFIE: [Fix a photo, keep your face](https://cybermatetv.github.io/selfie/)

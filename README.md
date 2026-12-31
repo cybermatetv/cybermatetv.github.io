@@ -10,3 +10,4 @@ The guides that go with the videos of @cybermatetv. Each guide's address is the 
 - ARGUE: [Make two AIs argue](https://cybermatetv.github.io/argue/)
 - SELFIE: [Fix a photo, keep your face](https://cybermatetv.github.io/selfie/)
 - SUSPECT: [Make your AI investigate you](https://cybermatetv.github.io/suspect/)
+- PARTS: [See it taken apart](https://cybermatetv.github.io/parts/)

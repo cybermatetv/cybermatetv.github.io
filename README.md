@@ -12,3 +12,4 @@ The guides that go with the videos of @cybermatetv. Each guide's address is the 
 - SUSPECT: [Make your AI investigate you](https://cybermatetv.github.io/suspect/)
 - PARTS: [See it taken apart](https://cybermatetv.github.io/parts/)
 - ARCADE: [Make a game just by asking](https://cybermatetv.github.io/arcade/)
+- DOODLE: [Make a kid's drawing real](https://cybermatetv.github.io/doodle/)
